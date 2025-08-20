@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Questão 3</title>
+</head>
+<body>
+  <h2>Questão 3 - Preço da vacina</h2>
+
+  <label>Preço da vacina (R$): <input id="preco" type="number"></label><br><br>
+
+  <label>Tem convênio?
+    <select id="temConvenio" onchange="mostrarOpcoes()">
+      <option value="nao">Não</option>
+      <option value="sim">Sim</option>
+    </select>
+  </label><br><br>
+
+  <div id="opcoesConvenio" style="display:none">
+    <label>Convênio:
+      <select id="convenio">
+        <option value="amigo">Amigo dos Animais</option>
+        <option value="saude">Saúde Animal</option>
+      </select>
+    </label><br><br>
+  </div>
+
+  <button onclick="calcular()">Calcular</button>
+
+  <pre id="saida"></pre>
+
+  <script>
+    function mostrarOpcoes() {
+      let tem = document.getElementById("temConvenio").value;
+      document.getElementById("opcoesConvenio").style.display = (tem === "sim") ? "block" : "none";
+    }
+
+    function calcularDesconto(valor, taxa) {
+      return valor * taxa;
+    }
+
+    function calcular() {
+      let preco = Number(document.getElementById("preco").value);
+      let tem = document.getElementById("temConvenio").value;
+      let taxa = 0.10;
+      let descricao = "Sem convênio (10%)";
+
+      if (tem === "sim") {
+        let convenio = document.getElementById("convenio").value;
+        if (convenio === "amigo") {
+          taxa = 0.20;
+          descricao = "Convênio Amigo dos Animais (20%)";
+        } else if (convenio === "saude") {
+          taxa = 0.50;
+          descricao = "Convênio Saúde Animal (50%)";
+        }
+      }
+
+      let desconto = calcularDesconto(preco, taxa);
+      let total = preco - desconto;
+
+      document.getElementById("saida").textContent =
+        "Preço: R$ " + preco.toFixed(2) +
+        "\n" + descricao +
+        "\nDesconto: R$ " + desconto.toFixed(2) +
+        "\nValor a pagar: R$ " + total.toFixed(2);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Questão 2</title>
+</head>
+<body>
+  <h2>Questão 2 - Senha inicial</h2>
+
+  <label>Nome completo: <input id="nome" type="text"></label><br><br>
+  <button onclick="gerarSenha()">Gerar Senha</button>
+
+  <pre id="saida"></pre>
+
+  <script>
+    function validarNome(nome) {
+      let partes = nome.trim().split(" ");
+      return partes.length >= 2;
+    }
+
+    function obterSobrenome(nome) {
+      let partes = nome.trim().split(" ");
+      return partes[partes.length - 1].toLowerCase();
+    }
+
+    function contarVogais(nome) {
+      let vogais = "aeiouáéíóúâêîôûãõàäëïöüAEIOUÁÉÍÓÚÂÊÎÔÛÃÕÀÄËÏÖÜ";
+      let cont = 0;
+      for (let i = 0; i < nome.length; i++) {
+        if (vogais.includes(nome[i])) cont++;
+      }
+      return String(cont).padStart(2, "0");
+    }
+
+    function gerarSenha() {
+      let nome = document.getElementById("nome").value;
+
+      if (!validarNome(nome)) {
+        document.getElementById("saida").textContent = "Nome inválido. Digite nome e sobrenome.";
+        return;
+      }
+
+      let sobrenome = obterSobrenome(nome);
+      let qtdVogais = contarVogais(nome);
+      let senha = sobrenome + qtdVogais;
+
+      document.getElementById("saida").textContent =
+        "Sobrenome: " + sobrenome + "\nVogais: " + qtdVogais + "\nSenha inicial: " + senha;
+    }
+  </script>
+</body>
+</html>

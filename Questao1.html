@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Questão 1</title>
+</head>
+<body>
+  <h2>Questão 1 - Nome e Categoria</h2>
+
+  <label>Nome: <input id="nome" type="text"></label><br><br>
+  <label>Idade: <input id="idade" type="number"></label><br><br>
+  <button onclick="processar()">Mostrar</button>
+
+  <pre id="saida"></pre>
+
+  <script>
+    function retornarTracos(nome) {
+      let tracos = "";
+      for (let i = 0; i < nome.length; i++) {
+        if (nome[i] === " ") {
+          tracos += " ";
+        } else {
+          tracos += "-";
+        }
+      }
+      return tracos;
+    }
+
+    function categorizarAluno(idade) {
+      if (idade <= 12) {
+        return "Infantil";
+    }else if (idade <= 18) {
+        return "Juvenil";
+        }else{
+      return "Adulto";
+      }
+    }
+
+    function processar() {
+      let nome = document.getElementById("nome").value;
+      let idade = Number(document.getElementById("idade").value);
+
+      let tracos = retornarTracos(nome);
+      let categoria = categorizarAluno(idade);
+
+      document.getElementById("saida").textContent =
+        nome + "\n" + tracos + "\n\nIdade: " + idade + "\nCategoria: " + categoria;
+    }
+  </script>
+</body>
+</html>
